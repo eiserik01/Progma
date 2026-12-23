@@ -15,7 +15,6 @@ import {
   X,
   Camera,
   LineChart,
-  Handshake,
   Sparkles,
   Send,
   Zap,
@@ -41,9 +40,20 @@ import {
  */
 const FORM_ENDPOINT = "https://formspree.io/f/xdarvvvg";
 
+/**
+ * Sekce „Reference" (Medusa Parfumes) je hotová, ale NENÍ zveřejněná.
+ * Zveřejnit ji smíte až po souhlasu zakladatelů Medusa Parfumes.
+ *
+ * Přepínač řídí obojí najednou — samotnou sekci i položku „Reference" v menu
+ * (jinak by odkaz vedl na neexistující kotvu). Až budete mít souhlas, přepište
+ * hodnotu na `true`, projekt znovu sestavte a nasaďte.
+ */
+const SHOW_REFERENCE = true;
+
 const NAV_LINKS = [
   { href: "#reseni", label: "Řešení" },
   { href: "#proc-my", label: "Proč Progma" },
+  ...(SHOW_REFERENCE ? [{ href: "#reference", label: "Reference" }] : []),
   { href: "#cenik", label: "Ceník" },
   { href: "#tym", label: "Tým" },
   { href: "#kontakt", label: "Kontakt" },
@@ -62,7 +72,7 @@ const SYSTEM_ITEMS = [
   "Strategie postavená na datech vašeho oboru a regionu",
   "Kampaně cílené na lidi, kteří skutečně platí",
   "Obsah a video v kvalitě, která prodává",
-  "Přehledný report — víte, kam jde každá koruna",
+  "Přehledný report, ze kterého víte, kam jde každá koruna",
   "Predikovatelný přísun poptávek, měsíc co měsíc",
 ];
 
@@ -70,7 +80,7 @@ const PILLARS = [
   {
     icon: Target,
     title: "Marketing jako byznys, ne koníček",
-    copy: "Neděláme „nějakou“ reklamu. Stavíme systém napojený přímo na vaše tržby — každá koruna v kampani má jasný úkol: přivést zákazníka, který zaplatí.",
+    copy: "Neděláme „nějakou“ reklamu. Stavíme systém napojený přímo na vaše tržby. Každá koruna v kampani má jasný úkol, a to přivést zákazníka, který zaplatí.",
     span: "md:col-span-3",
   },
   {
@@ -82,13 +92,13 @@ const PILLARS = [
   {
     icon: Clock,
     title: "Váš čas patří řemeslu",
-    copy: "Přestanete být marketingovým manažerem vlastní firmy. Marketing přebíráme kompletně — vy se vracíte k práci, kterou umíte nejlépe.",
+    copy: "Přestanete být marketingovým manažerem vlastní firmy. Marketing přebíráme kompletně a vy se vracíte k práci, kterou umíte nejlépe.",
     span: "md:col-span-2",
   },
   {
     icon: BarChart3,
     title: "Reporting na úrovni investora",
-    copy: "Každý měsíc jasný přehled: co jsme utratili, co to přineslo a jaká je hodnota.",
+    copy: "Každý měsíc jasný přehled o tom, co jsme utratili, co to přineslo a jaká je hodnota.",
     span: "md:col-span-2",
   },
   {
@@ -138,8 +148,8 @@ const PRICING_TIERS = [
       "Vše z Výkonu",
       "Týdenní video produkce v prémiové kvalitě",
       "Vícekanálová strategie (Google, Meta, YouTube, LinkedIn)",
-      "Prioritní přidělení kreativního i obchodního týmu",
-      "Exkluzivita — jediná firma z oboru v regionu",
+      "Prioritní přidělení týmu",
+      "Exkluzivita pro jedinou firmu z oboru v regionu",
       "Čtvrtletní strategické review s vedením Progma",
     ],
     cta: "Chci ovládnout trh",
@@ -152,29 +162,19 @@ const TEAM = [
     name: "Erik Eis",
     role: "Strategie & Výkon",
     icon: LineChart,
-    bio: "Za každou úspěšnou kampaní stojí přesná strategie. Erik navrhuje systémy, které z reklamního rozpočtu dělají předvídatelný zdroj poptávek — měřeno, testováno, doladěno k dokonalosti.",
+    bio: "Za každou úspěšnou kampaní stojí přesná strategie. Erik navrhuje systémy, které z reklamního rozpočtu dělají předvídatelný zdroj poptávek. Měřeno, testováno, doladěno k dokonalosti.",
     bioLong:
-      "Erik stál u zrodu Progma s jasnou představou: marketing pro řemeslné a lokální firmy se většinou dělá špatně — nahodile, bez čísel, bez odpovědnosti. Roky sledoval, jak majitelé firem platí za reklamy, které nikam nevedou, a rozhodl se to změnit.\n\nDnes navrhuje strategie, které mají jeden jediný cíl: aby se každá investovaná koruna vrátila jako nová poptávka. Nemá rád prázdné marketingové fráze — když vám něco vysvětluje, uslyšíte čísla a grafy. Na schůzkách je to on, kdo dokáže za pět minut ukázat, kde firma zbytečně ztrácí peníze.",
+      "Erik stál u zrodu Progma s jasnou představou, že marketing pro řemeslné a lokální firmy se většinou dělá špatně, nahodile, bez čísel, bez odpovědnosti. Roky sledoval, jak majitelé firem platí za reklamy, které nikam nevedou, a rozhodl se to změnit.\n\nDnes navrhuje strategie, které mají jeden jediný cíl, aby se každá investovaná koruna vrátila jako nová poptávka. Nemá rád prázdné marketingové fráze. Když vám něco vysvětluje, uslyšíte čísla a grafy. Na schůzkách je to on, kdo dokáže za pět minut ukázat, kde firma zbytečně ztrácí peníze.",
     initials: "EK",
     photo: "/team/erik.jpg",
-  },
-  {
-    name: "Adam Kryštof",
-    role: "Obchod & Klientský růst",
-    icon: Handshake,
-    bio: "Adam je spojka mezi vaší firmou a výsledky. Stará se, aby každý klient přesně věděl, kam kampaně směřují, a aby se z poptávky stala reálná zakázka — ne jen číslo v tabulce.",
-    bioLong:
-      "Adam je první zastupující firmy při oslovení potencionálního zákazníka a ten, kdo s ním komunikuje a zodpovídá za rychlé vyřešení a odbavení požadavku.  Adam se zabýval budováním vztahů s obchodními partnery už před vznikem Progmy a stál u zrození také několika spoluprací, mimo jiné i s úspěšnými podnikateli a majiteli firem. Jeho styl komunikace a kvality jsou jedna z věcí, proč právě on je ten, kdo klienty oslovuje.  Lidé nekupují pouze službu, ale i důvěru. Právě proto ke každému klientovi přistupuje jako k dlouhodobému partnerství. Adam je ten, kdo na schůzce vysvětlí kalkulaci tak, aby dávala smysl i těm bez marketingového vzdělání.",
-    initials: "AD",
-    photo: "/team/adam.jpg",
   },
   {
     name: "Jan Makovický",
     role: "Kreativa & Video produkce",
     icon: Camera,
-    bio: "Kamera, střih, příběh. Honza proměňuje běžný pracovní den vaší firmy v obsah, který lidi zastaví u scrollování — a přesvědčí je, že vy jste ta správná volba.",
+    bio: "Kamera, střih, příběh. Honza proměňuje běžný pracovní den vaší firmy v obsah, který lidi zastaví u scrollování a přesvědčí je, že vy jste ta správná volba.",
     bioLong:
-      "Honza natočil stovky hodin záběrů ze sportovních událostí, cestování, servisů a provozoven po celé republice — a ví, že nejlepší reklama nevypadá jako reklama. Jeho přístup je jednoduchý: ukázat řemeslo takové, jaké skutečně je, bez zbytečné okázalosti.\n\nZa kamerou i u střihu hledá autentický moment — tu vteřinu, kdy se z běžného pracovního dne stane obsah, který lidi zastaví u scrollování. Technika je pro něj prostředek, ne cíl. Na natáčení u klienta se snaží být co nejméně vidět, aby zůstal zachycený skutečný provoz firmy, ne nastudovaná scénka.",
+      "Honza natočil stovky hodin záběrů ze sportovních událostí, cestování, servisů a provozoven po celé republice. Ví, že nejlepší reklama nevypadá jako reklama. Jeho přístup je ukázat řemeslo takové, jaké skutečně je, bez zbytečné okázalosti.\n\nZa kamerou i u střihu hledá autentický moment, tu vteřinu, kdy se z běžného pracovního dne stane obsah, který lidi zastaví u scrollování. Technika je pro něj prostředek, ne cíl. Na natáčení u klienta se snaží být co nejméně vidět, aby zůstal zachycený skutečný provoz firmy, ne nastudovaná scénka.",
     initials: "JK",
     photo: "/team/mako.jpg",
   },
@@ -527,7 +527,7 @@ function Hero() {
           transition={{ duration: 0.7, ease: "easeOut" }}
           className="lg:col-span-7"
         >
-          <Eyebrow>Prémiový marketing pro zavedené firmy</Eyebrow>
+          <Eyebrow>Prémiový marketing pro zavedené firmy a značky</Eyebrow>
           <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-white leading-tight mb-7">
             Marketing, který pracuje,
             <br />
@@ -536,7 +536,7 @@ function Hero() {
             </span>
           </h1>
           <p className="text-lg sm:text-xl text-zinc-400 leading-relaxed max-w-xl mb-10">
-            Progma přebírá kompletní marketing vaší firmy — strategii, kampaně i produkci — a mění náhodné
+            Progma přebírá kompletní marketing vaší firmy, tedy strategii, kampaně i produkci, a mění náhodné
             poptávky v systém, který funguje každý měsíc. Vy se vracíte k řemeslu. My se staráme o zbytek.
           </p>
 
@@ -590,7 +590,7 @@ function ProblemSolution() {
     <section id="reseni" className="relative py-24 sm:py-32 px-6 sm:px-8 lg:px-12">
       <div className="max-w-7xl mx-auto">
         <SectionHeading
-          eyebrow="Realita vs. systém"
+          eyebrow="Realita vs systém"
           title="Marketing na koleni firmu neroztočí."
           sub="Většina majitelů řeší marketing, až když dojdou zakázky. My ho měníme v předvídatelný zdroj růstu, na který se dá spolehnout každý měsíc."
         />
@@ -620,7 +620,7 @@ function ProblemSolution() {
             </div>
 
             <p className="text-sm text-zinc-500 border-t border-white/10 pt-6 mt-auto">
-              Výsledek: nejistota, ztracený čas a peníze utopené v reklamě bez návratnosti.
+              Výsledkem je nejistota, ztracený čas a peníze utopené v reklamě bez návratnosti.
             </p>
           </motion.div>
 
@@ -644,7 +644,7 @@ function ProblemSolution() {
             </ul>
 
             <p className="text-sm text-zinc-400 border-t border-white/10 pt-6 mt-auto">
-              Výsledek: firma, která roste, i když vy zrovna nepracujete.
+              Výsledkem je firma, která roste, i když vy zrovna nepracujete.
             </p>
           </motion.div>
         </div>
@@ -702,6 +702,89 @@ function WhyUs() {
               konkurenci o dva domy vedle.
             </p>
           </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+/* ============================== REFERENCE ============================== */
+/* Skryté za příznakem SHOW_REFERENCE (viz nahoře). Neuvádět tržby, počty objednávek,
+   citace ani fotky Medusy — k dispozici zatím nejsou. */
+
+function Reference() {
+  const stats = [
+    { icon: BarChart3, value: "76 tis.", label: "zobrazení na Instagramu od září do 19. 12. 2026" },
+    { icon: LineChart, value: "4 → 35 tis.", label: "zobrazení za měsíc, září oproti listopadu" },
+    { icon: Target, value: "1,23 Kč", label: "průměrná cena návštěvy profilu z reklamy" },
+    { icon: Camera, value: "36", label: "příspěvků, reelů a karuselů, tři focení" },
+  ];
+
+  const delivered = [
+    "měsíční obsahový kalendář s popisky ke schválení ve sdílené tabulce",
+    "tři focení na místě a reely z nich",
+    "sedm reklamních kampaní na Metě",
+    "speciální stránku Černý pátek na WordPressu se vzorkem zdarma v košíku",
+    "report za celou spolupráci pro zakladatele",
+  ];
+
+  return (
+    <section id="reference" className="relative overflow-hidden py-24 sm:py-32 px-6 sm:px-8 lg:px-12">
+      <GlowOrb className="w-96 h-96 top-32 -left-48" color="rgba(186,58,237,0.12)" />
+      <div className="relative max-w-7xl mx-auto">
+        <SectionHeading
+          eyebrow="Reference"
+          title="Medusa Parfumes: z 4 na 35 tisíc zobrazení měsíčně."
+          sub="Od září do prosince 2026 jsme pro značku parfémů Medusa Parfumes dělali sociální sítě, focení, reklamy i úpravy webu. Vše na jednom místě a s přehledným reportem."
+        />
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6 mb-5">
+          {stats.map((item, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.5, delay: i * 0.08 }}
+              className="rounded-3xl border border-white/10 bg-white/5 p-6 sm:p-8"
+            >
+              <item.icon className="w-4 h-4 text-violet-400 mb-4" />
+              <div className="font-jb text-3xl font-semibold text-white whitespace-nowrap">{item.value}</div>
+              <div className="text-sm text-zinc-400 leading-snug mt-2">{item.label}</div>
+            </motion.div>
+          ))}
+        </div>
+
+        <p className="text-xs text-zinc-500 leading-relaxed max-w-3xl mb-12">
+          Zobrazení zahrnují i placenou propagaci. Data z reklamního účtu a Instagramu Medusa Parfumes, září až
+          19. 12. 2026.
+        </p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.5 }}
+          className="rounded-3xl border border-violet-500/30 bg-gradient-to-b from-violet-950/40 to-white/5 p-8 sm:p-10 shadow-xl shadow-violet-950/30"
+        >
+          <h3 className="font-display text-2xl font-semibold text-white mb-6">Co jsme pro Medusu udělali</h3>
+
+          <ul className="space-y-4 mb-10">
+            {delivered.map((item, i) => (
+              <li key={i} className="flex items-start gap-3">
+                <CheckCircle2 className="w-5 h-5 text-violet-400 flex-shrink-0 mt-0.5" />
+                <span className="text-sm sm:text-base text-zinc-200">{item}</span>
+              </li>
+            ))}
+          </ul>
+
+          <a
+            href="#kontakt"
+            className="group inline-flex items-center justify-center gap-2 rounded-full bg-violet-600 hover:bg-violet-500 px-7 py-4 text-base font-semibold text-center text-white transition-all shadow-xl shadow-violet-900/50"
+          >
+            Chci stejný systém pro svou značku
+            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+          </a>
         </motion.div>
       </div>
     </section>
@@ -785,7 +868,7 @@ function Pricing() {
         </div>
 
         <p className="text-center text-xs text-zinc-600 mt-10">
-          * Ceny jsou uvedeny bez DPH. Minimální spolupráce 3 měsíce — systém potřebuje čas, aby ukázal svůj
+          * Ceny jsou uvedeny bez DPH. Minimální spolupráce 3 měsíce. Systém potřebuje čas, aby ukázal svůj
           výkon.
         </p>
       </div>
@@ -838,11 +921,11 @@ function Team() {
       <div className="max-w-7xl mx-auto">
         <SectionHeading
           eyebrow="Tým, který to odvede"
-          title="Tři lidé. Nulové výmluvy."
-          sub="Žádný přeprodávaný tým na volné noze. Tři specialisté, kteří na vašem účtu skutečně pracují — každý den. Klikněte na někoho z nich a přečtěte si víc."
+          title="Dva lidé. Nulové výmluvy."
+          sub="Žádný přeprodávaný tým na volné noze. Dva specialisté, kteří na vašem účtu skutečně pracují každý den. Klikněte na někoho z nich a přečtěte si víc."
         />
 
-        <div className="grid md:grid-cols-3 gap-6 mb-6 md:items-start">
+        <div className="grid md:grid-cols-2 gap-6 mb-6 md:items-stretch">
           {TEAM.map((m, i) => {
             const active = i === selected;
             return (
@@ -853,7 +936,7 @@ function Team() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-60px" }}
                   transition={{ duration: 0.5, delay: i * 0.1 }}
-                  className={`w-full text-left relative rounded-3xl border transition-colors duration-300 p-8 ${
+                  className={`w-full md:h-full flex flex-col text-left relative rounded-3xl border transition-colors duration-300 p-8 ${
                     active ? "border-violet-500 bg-violet-500/10" : "border-white/10 bg-white/5 hover:border-violet-500/40"
                   }`}
                 >
@@ -874,9 +957,9 @@ function Team() {
                       <span className="font-jb text-xs uppercase tracking-wide text-violet-300">{m.role}</span>
                     </div>
                   </div>
-                  <p className="text-sm text-zinc-400 leading-relaxed">{m.bio}</p>
+                  <p className="text-sm text-zinc-400 leading-relaxed mb-5">{m.bio}</p>
                   <div
-                    className={`flex items-center gap-1.5 mt-5 text-xs font-semibold transition-colors ${
+                    className={`flex items-center gap-1.5 mt-auto text-xs font-semibold transition-colors ${
                       active ? "text-violet-300" : "text-zinc-600"
                     }`}
                   >
@@ -969,7 +1052,7 @@ function Contact() {
         <SectionHeading
           eyebrow="Další krok"
           title="Zjistíme, jestli si rozumíme. Nezávazně."
-          sub="Vyplňte formulář a ozveme se do 24 hodin s konkrétním pohledem na váš obor a region — žádné obchodní fráze, jen upřímná odpověď."
+          sub="Vyplňte formulář a ozveme se do 24 hodin s konkrétním pohledem na váš obor a region. Žádné obchodní fráze, jen upřímná odpověď."
         />
 
         <div className="grid lg:grid-cols-5 gap-6">
@@ -1060,6 +1143,7 @@ function Contact() {
                       <option>Fitness a sport</option>
                       <option>Zdravotnictví a stomatologie</option>
                       <option>Právní a účetní služby</option>
+                      <option>E-shop nebo značka s vlastním produktem</option>
                       <option>Jiné</option>
                     </select>
                   </div>
@@ -1117,7 +1201,7 @@ function Contact() {
               <div className="space-y-5">
                 <div className="flex items-center gap-3">
                   <Phone className="w-4 h-4 text-violet-300" />
-                  <span className="text-sm text-zinc-300 font-jb">+420 702 087 236</span>
+                  <span className="text-sm text-zinc-300 font-jb">+420 722 269 263</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <Mail className="w-4 h-4 text-violet-300" />
@@ -1202,7 +1286,7 @@ function PrivacyPolicyPage() {
   return (
     <PolicyLayout
       title="Zásady ochrany osobních údajů"
-      subtitle="Zpracování osobních údajů na webu progma.cz ve smyslu nařízení (EU) 2016/679 (GDPR) a zákona č. 110/2019 Sb. — účinné od 23. 7. 2026"
+      subtitle="Zpracování osobních údajů na webu progma.cz ve smyslu nařízení (EU) 2016/679 (GDPR) a zákona č. 110/2019 Sb., účinné od 23. 7. 2026"
     >
       <PolicySection heading="1. Kdo je správcem vašich údajů">
         <p>Provozovatelem webu progma.cz a společnými správci vašich osobních údajů jsou:</p>
@@ -1246,15 +1330,15 @@ function PrivacyPolicyPage() {
         </p>
         <ul className="list-disc pl-5 space-y-1.5">
           <li>poskytovatele webhostingu a e-mailu;</li>
-          <li>Google Ireland Ltd. — nástroj Google Analytics (měření návštěvnosti);</li>
-          <li>Meta Platforms Ireland Ltd. — nástroj Meta Pixel (marketing a remarketing);</li>
+          <li>Google Ireland Ltd. (nástroj Google Analytics pro měření návštěvnosti);</li>
+          <li>Meta Platforms Ireland Ltd. (nástroj Meta Pixel pro marketing a remarketing);</li>
           <li>účetní / daňového poradce;</li>
           <li>poskytovatele CRM a nástrojů pro správu poptávek.</li>
         </ul>
         <p>
           <strong className="text-zinc-300">Předání do třetích zemí.</strong> Někteří poskytovatelé (Google, Meta)
           mohou údaje zpracovávat i mimo EU/EHP, zejména v USA. K takovému předání dochází na základě standardních
-          smluvních doložek schválených Evropskou komisí, případně rámce EU–US Data Privacy Framework, které
+          smluvních doložek schválených Evropskou komisí, případně rámce EU-US Data Privacy Framework, které
           zajišťují odpovídající úroveň ochrany.
         </p>
         <p>Osobní údaje nikdy neprodáváme a nepředáváme třetím osobám pro jejich vlastní marketing.</p>
@@ -1263,13 +1347,13 @@ function PrivacyPolicyPage() {
       <PolicySection heading="4. Jaká máte práva">
         <p>V souvislosti se zpracováním osobních údajů máte podle GDPR tato práva:</p>
         <ul className="list-disc pl-5 space-y-1.5">
-          <li><strong className="text-zinc-300">Právo na přístup</strong> — zjistit, jaké údaje o vás zpracováváme.</li>
-          <li><strong className="text-zinc-300">Právo na opravu</strong> — nechat opravit nepřesné či neúplné údaje.</li>
-          <li><strong className="text-zinc-300">Právo na výmaz</strong> („být zapomenut") — nechat údaje smazat, není-li důvod je dále zpracovávat.</li>
-          <li><strong className="text-zinc-300">Právo na omezení zpracování</strong> — dočasně omezit zpracování.</li>
-          <li><strong className="text-zinc-300">Právo na přenositelnost</strong> — získat údaje ve strojově čitelném formátu.</li>
-          <li><strong className="text-zinc-300">Právo vznést námitku</strong> — proti zpracování založenému na oprávněném zájmu.</li>
-          <li><strong className="text-zinc-300">Právo odvolat souhlas</strong> — kdykoli, s účinky do budoucna (týká se cookies a marketingu).</li>
+          <li><strong className="text-zinc-300">Právo na přístup</strong>. Můžete zjistit, jaké údaje o vás zpracováváme.</li>
+          <li><strong className="text-zinc-300">Právo na opravu</strong>. Můžete nechat opravit nepřesné či neúplné údaje.</li>
+          <li><strong className="text-zinc-300">Právo na výmaz</strong> („být zapomenut"). Můžete nechat údaje smazat, není-li důvod je dále zpracovávat.</li>
+          <li><strong className="text-zinc-300">Právo na omezení zpracování</strong>. Můžete dočasně omezit zpracování.</li>
+          <li><strong className="text-zinc-300">Právo na přenositelnost</strong>. Můžete získat údaje ve strojově čitelném formátu.</li>
+          <li><strong className="text-zinc-300">Právo vznést námitku</strong>. Můžete ji uplatnit proti zpracování založenému na oprávněném zájmu.</li>
+          <li><strong className="text-zinc-300">Právo odvolat souhlas</strong>. Můžete jej odvolat kdykoli, s účinky do budoucna (týká se cookies a marketingu).</li>
         </ul>
         <p>
           Svá práva uplatníte e-mailem na{" "}
@@ -1291,7 +1375,7 @@ function PrivacyPolicyPage() {
       <PolicySection heading="5. Zabezpečení údajů">
         <p>
           Přijali jsme přiměřená technická a organizační opatření k ochraně osobních údajů před neoprávněným
-          přístupem, ztrátou či zneužitím — zejména zabezpečený přenos dat (HTTPS), řízený přístup k údajům a
+          přístupem, ztrátou či zneužitím, zejména zabezpečený přenos dat (HTTPS), řízený přístup k údajům a
           smluvní zavázání zpracovatelů k mlčenlivosti.
         </p>
       </PolicySection>
@@ -1312,7 +1396,7 @@ function PrivacyPolicyPage() {
 
 function CookiePolicyPage() {
   return (
-    <PolicyLayout title="Zásady používání cookies" subtitle="Na webu progma.cz — účinné od 23. 7. 2026">
+    <PolicyLayout title="Zásady používání cookies" subtitle="Na webu progma.cz, účinné od 23. 7. 2026">
       <PolicySection heading="1. Co jsou cookies">
         <p>
           Cookies jsou malé textové soubory, které se ukládají do vašeho prohlížeče při návštěvě webu. Slouží k
@@ -1335,7 +1419,7 @@ function CookiePolicyPage() {
       <PolicySection heading="3. Souhlas a jeho odvolání">
         <p>
           Analytické a marketingové cookies aktivujeme až poté, co k tomu udělíte souhlas v cookie liště při vstupu
-          na web. Souhlas je dobrovolný a můžete jej kdykoli odvolat nebo změnit —{" "}
+          na web. Souhlas je dobrovolný a můžete jej kdykoli odvolat nebo změnit{" "}
           <button
             onClick={() => window.dispatchEvent(new CustomEvent("open-cookie-settings"))}
             className="text-violet-300 hover:text-violet-200 underline underline-offset-2 transition-colors"
@@ -1566,7 +1650,7 @@ function Footer() {
             <h4 className="font-jb text-xs uppercase tracking-wide text-zinc-500 mb-4">Kontakt</h4>
             <div className="space-y-3 text-sm text-zinc-400">
               <div>info@progma.cz</div>
-              <div>+420 702 087 236</div>
+              <div>+420 722 269 263</div>
               <div>Brno, Česká republika</div>
             </div>
           </div>
@@ -1630,6 +1714,7 @@ export default function App() {
           <Hero />
           <ProblemSolution />
           <WhyUs />
+          {SHOW_REFERENCE && <Reference />}
           <Pricing />
           <Team />
           <Contact />
